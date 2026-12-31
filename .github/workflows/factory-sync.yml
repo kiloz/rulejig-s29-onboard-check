@@ -1,0 +1,18 @@
+# .github/workflows/factory-sync.yml
+name: factory-sync
+on:
+  schedule: [{ cron: "17 14 * * 1" }]   # weekly, Monday
+  workflow_dispatch:
+    inputs:
+      version: { description: "Exact X.Y.Z (blank = constraint)", required: false }
+permissions: { contents: write, pull-requests: write, issues: write }
+jobs:
+  sync:
+    uses: kiloz/rulejig/.github/workflows/factory-sync.yml@v0.4.17
+    with:
+      constraint: "^0.4.17"     # edit: SemVer range, or "latest"
+      version: ${{ inputs.version }}
+      base: main               # edit: your releasable branch
+      auto-merge: false
+    secrets:
+      sync-token: ${{ secrets.FACTORY_SYNC_PR_TOKEN }}   # omit to use GITHUB_TOKEN
