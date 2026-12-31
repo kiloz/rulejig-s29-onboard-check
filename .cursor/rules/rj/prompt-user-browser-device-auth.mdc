@@ -38,3 +38,5 @@ When a CLI or API starts an auth flow that requires a **human in a browser** (de
 This is a Software Factory invariant — same bar for humans and agents.
 
 Source: factory host auth friction (device flows); owned by `kiloz/www-softwareFactory`.
+
+# drift for RJ-S29 demo
